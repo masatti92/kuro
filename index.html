@@ -111,6 +111,17 @@ em{font-style:normal;font-size:16px;line-height:1.1;font-weight:500}
 .lamps{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--sub)}
 .lamps b{font-weight:500}.lamps .on{color:var(--ink)}.lamps .on b{color:var(--hot);font-weight:700}
 .ok{margin-top:8px;font-size:15px;line-height:1.6}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:50px;margin-top:14px;font:inherit;font-weight:700;color:var(--ink);background:#141417;border:1.5px solid var(--hot);border-radius:12px;cursor:pointer}
+.go::before{content:"";border:solid transparent;border-width:7px 0 7px 12px;border-left-color:var(--hot)}
+.go:disabled{border-color:#47464b;color:var(--sub);cursor:default}.go:disabled::before{border-left-color:#5b595f}
+#tm{position:fixed;inset:auto 0 0;z-index:5;background:linear-gradient(#2b2a2f,#0e0e11 45%);border-top:1px solid #8d8a90;padding:14px max(16px,env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-bottom,0px))}
+#tm>div{max-width:520px;margin:auto}
+#tm .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+#tn{font-size:15px;color:var(--sub);line-height:1.5}#ts{font-size:17px;font-weight:500;line-height:1.45}#tm.al #ts{color:var(--hot);font-weight:700;font-size:20px}
+#td{height:54px;fill:#fff;filter:drop-shadow(0 0 5px #cfe0ff88)}#td .off{fill:#ffffff12}#tm.al #td{fill:var(--hot);filter:drop-shadow(0 0 8px #ff6a2b)}
+#tm .b{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#tm button{font:inherit;font-weight:500;height:46px;padding:0;color:var(--ink);background:#1c1b1f;border:1px solid #58565c;border-radius:12px;cursor:pointer}
+body.tm-on{padding-bottom:190px}
 .note{padding:22px 4px 0;color:var(--sub);font-size:14px}
 @media(min-width:760px){.list{grid-template-columns:1fr 1fr;gap:20px}h1{padding:48px 0 24px}.list>li{padding:22px}}
 </style>
@@ -123,42 +134,49 @@ em{font-style:normal;font-size:16px;line-height:1.1;font-weight:500}
 <p class="read" role="img" aria-label="180℃ 12〜15分"><span><svg class="led" viewBox="0 0 138 72" style="aspect-ratio:138/72" aria-hidden="true"><g transform="skewX(-4) translate(4 0)"><g transform="translate(4 0)"><path class="off" d="M7 2h26l-5 6H12zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/><path d="M35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4z"/></g><g transform="translate(48 0)"><path d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/></g><g transform="translate(92 0)"><path class="off" d="M10 36l4-4h12l4 4-4 4H14z"/><path d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11z"/></g></g></svg><em>℃</em></span><span><svg class="led" viewBox="0 0 226 72" style="aspect-ratio:226/72" aria-hidden="true"><g transform="skewX(-4) translate(4 0)"><g transform="translate(4 0)"><path class="off" d="M7 2h26l-5 6H12zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/><path d="M35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4z"/></g><g transform="translate(48 0)"><path class="off" d="M35 40v28l-7-7V41l4-4zM5 4v28l3 3 4-4V11z"/><path d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM10 36l4-4h12l4 4-4 4H14zM5 40v28l7-7V41l-4-4zM7 70h26l-5-6H12z"/></g><g transform="translate(92 0)"><path d="M10 36l4-4h12l4 4-4 4H14z"/></g><g transform="translate(136 0)"><path class="off" d="M7 2h26l-5 6H12zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/><path d="M35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4z"/></g><g transform="translate(180 0)"><path class="off" d="M35 4v28l-3 3-4-4V11zM5 40v28l7-7V41l-4-4z"/><path d="M7 2h26l-5 6H12zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12z"/></g></g></svg><em>分</em></span></p>
 <div class="bar"><i style="flex:6"></i><i style="flex:9"></i></div><p class="flip" style="padding-left:min(40%,calc(100% - 13em))"><b>6分</b>でひっくり返す</p>
 <ul class="lamps"><li>予熱 <b>なし</b></li><li>オイルスプレー <b>なし</b></li></ul>
+<button class="go" type="button" id="go-chicken" data-min="12" data-flip="6" data-act="ひっくり返す">タイマー 12分</button>
 </li>
 <li id="cheese" data-g="frozen meat">
 <div class="top"><svg class="pic" viewBox="22 22 364 364" aria-hidden="true"><use href="#p-cheese" width="400" height="400"/></svg><div><h2>チーズチキン大葉巻き</h2><p class="sub">ジャパンファーム(中は生の鶏肉)</p></div></div>
 <p class="read" role="img" aria-label="180℃ 24分"><span><svg class="led" viewBox="0 0 138 72" style="aspect-ratio:138/72" aria-hidden="true"><g transform="skewX(-4) translate(4 0)"><g transform="translate(4 0)"><path class="off" d="M7 2h26l-5 6H12zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/><path d="M35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4z"/></g><g transform="translate(48 0)"><path d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/></g><g transform="translate(92 0)"><path class="off" d="M10 36l4-4h12l4 4-4 4H14z"/><path d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11z"/></g></g></svg><em>℃</em></span><span><svg class="led" viewBox="0 0 94 72" style="aspect-ratio:94/72" aria-hidden="true"><g transform="skewX(-4) translate(4 0)"><g transform="translate(4 0)"><path class="off" d="M35 40v28l-7-7V41l4-4zM5 4v28l3 3 4-4V11z"/><path d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM10 36l4-4h12l4 4-4 4H14zM5 40v28l7-7V41l-4-4zM7 70h26l-5-6H12z"/></g><g transform="translate(48 0)"><path class="off" d="M7 2h26l-5 6H12zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4z"/><path d="M5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4z"/></g></g></svg><em>分</em></span></p>
 <div class="bar"><i style="flex:12"></i><i style="flex:12"></i></div><p class="flip" style="padding-left:min(50%,calc(100% - 13em))"><b>12分</b>でひっくり返す</p>
 <ul class="lamps"><li>予熱 <b>なし</b></li><li class="on">オイルスプレー <b>両面にしっかり</b></li></ul><p class="ok">太いところを切って、鶏肉が中まで白ければOK。ピンクなら3分足して、もう一度見る。</p>
+<button class="go" type="button" id="go-cheese" data-min="24" data-flip="12" data-act="ひっくり返す">タイマー 24分</button>
 </li>
 <li id="potato" data-g="frozen">
 <div class="top"><svg class="pic" viewBox="22 22 364 364" aria-hidden="true"><use href="#p-potato" width="400" height="400"/></svg><div><h2>冷凍フライドポテト</h2></div></div>
 <p class="read" role="img" aria-label="195℃ 15分"><span><svg class="led" viewBox="0 0 138 72" style="aspect-ratio:138/72" aria-hidden="true"><g transform="skewX(-4) translate(4 0)"><g transform="translate(4 0)"><path class="off" d="M7 2h26l-5 6H12zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/><path d="M35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4z"/></g><g transform="translate(48 0)"><path class="off" d="M5 40v28l7-7V41l-4-4z"/><path d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/></g><g transform="translate(92 0)"><path class="off" d="M35 4v28l-3 3-4-4V11zM5 40v28l7-7V41l-4-4z"/><path d="M7 2h26l-5 6H12zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12z"/></g></g></svg><em>℃</em></span><span><svg class="led" viewBox="0 0 94 72" style="aspect-ratio:94/72" aria-hidden="true"><g transform="skewX(-4) translate(4 0)"><g transform="translate(4 0)"><path class="off" d="M7 2h26l-5 6H12zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/><path d="M35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4z"/></g><g transform="translate(48 0)"><path class="off" d="M35 4v28l-3 3-4-4V11zM5 40v28l7-7V41l-4-4z"/><path d="M7 2h26l-5 6H12zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12z"/></g></g></svg><em>分</em></span></p>
 <div class="bar"><i style="flex:7"></i><i style="flex:8"></i></div><p class="flip" style="padding-left:min(47%,calc(100% - 13em))"><b>7分</b>でかごを振る</p>
 <ul class="lamps"><li>予熱 <b>なし</b></li><li>オイルスプレー <b>なし</b></li></ul><p class="ok">少なめなら10分で一度見る。</p>
+<button class="go" type="button" id="go-potato" data-min="15" data-flip="7" data-act="かごを振る">タイマー 15分</button>
 </li>
 <li id="gyoza" data-g="frozen">
 <div class="top"><svg class="pic" viewBox="22 22 364 364" aria-hidden="true"><use href="#p-gyoza" width="400" height="400"/></svg><div><h2>冷凍餃子</h2></div></div>
 <p class="read" role="img" aria-label="195℃ 15〜18分"><span><svg class="led" viewBox="0 0 138 72" style="aspect-ratio:138/72" aria-hidden="true"><g transform="skewX(-4) translate(4 0)"><g transform="translate(4 0)"><path class="off" d="M7 2h26l-5 6H12zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/><path d="M35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4z"/></g><g transform="translate(48 0)"><path class="off" d="M5 40v28l7-7V41l-4-4z"/><path d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/></g><g transform="translate(92 0)"><path class="off" d="M35 4v28l-3 3-4-4V11zM5 40v28l7-7V41l-4-4z"/><path d="M7 2h26l-5 6H12zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12z"/></g></g></svg><em>℃</em></span><span><svg class="led" viewBox="0 0 226 72" style="aspect-ratio:226/72" aria-hidden="true"><g transform="skewX(-4) translate(4 0)"><g transform="translate(4 0)"><path class="off" d="M7 2h26l-5 6H12zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/><path d="M35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4z"/></g><g transform="translate(48 0)"><path class="off" d="M35 4v28l-3 3-4-4V11zM5 40v28l7-7V41l-4-4z"/><path d="M7 2h26l-5 6H12zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12z"/></g><g transform="translate(92 0)"><path d="M10 36l4-4h12l4 4-4 4H14z"/></g><g transform="translate(136 0)"><path class="off" d="M7 2h26l-5 6H12zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/><path d="M35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4z"/></g><g transform="translate(180 0)"><path d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/></g></g></svg><em>分</em></span></p>
 <div class="bar"><i style="flex:8"></i><i style="flex:10"></i></div><p class="flip" style="padding-left:min(44%,calc(100% - 13em))"><b>8分</b>でひっくり返す</p>
 <ul class="lamps"><li>予熱 <b>なし</b></li><li class="on">オイルスプレー <b>両面にしっかり</b></li></ul><p class="ok">10分で一度見る。中まで熱ければOK。</p>
+<button class="go" type="button" id="go-gyoza" data-min="15" data-flip="8" data-act="ひっくり返す">タイマー 15分</button>
 </li>
 <li id="hamburg" data-g="meat">
 <div class="top"><svg class="pic" viewBox="22 22 364 364" aria-hidden="true"><use href="#p-hamburg" width="400" height="400"/></svg><div><h2>手ごねハンバーグ</h2></div></div>
 <p class="read" role="img" aria-label="180℃ 15分"><span><svg class="led" viewBox="0 0 138 72" style="aspect-ratio:138/72" aria-hidden="true"><g transform="skewX(-4) translate(4 0)"><g transform="translate(4 0)"><path class="off" d="M7 2h26l-5 6H12zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/><path d="M35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4z"/></g><g transform="translate(48 0)"><path d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/></g><g transform="translate(92 0)"><path class="off" d="M10 36l4-4h12l4 4-4 4H14z"/><path d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11z"/></g></g></svg><em>℃</em></span><span><svg class="led" viewBox="0 0 94 72" style="aspect-ratio:94/72" aria-hidden="true"><g transform="skewX(-4) translate(4 0)"><g transform="translate(4 0)"><path class="off" d="M7 2h26l-5 6H12zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/><path d="M35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4z"/></g><g transform="translate(48 0)"><path class="off" d="M35 4v28l-3 3-4-4V11zM5 40v28l7-7V41l-4-4z"/><path d="M7 2h26l-5 6H12zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12z"/></g></g></svg><em>分</em></span></p>
 <div class="bar"><i style="flex:7"></i><i style="flex:8"></i></div><p class="flip" style="padding-left:min(47%,calc(100% - 13em))"><b>7分</b>でひっくり返す</p>
 <ul class="lamps"><li class="on">予熱 <b>あり</b></li><li class="on">オイルスプレー <b>両面に軽く</b></li></ul><p class="ok">竹串を刺して、透明な肉汁が出ればOK。赤ければ2〜3分足して、もう一度見る。</p>
+<button class="go" type="button" id="go-hamburg" data-min="15" data-flip="7" data-act="ひっくり返す">タイマー 15分</button>
 </li>
 <li id="salmon" data-g="fish">
 <div class="top"><svg class="pic" viewBox="22 22 364 364" aria-hidden="true"><use href="#p-salmon" width="400" height="400"/></svg><div><h2>鮭</h2></div></div>
 <p class="read" role="img" aria-label="180℃ 8分"><span><svg class="led" viewBox="0 0 138 72" style="aspect-ratio:138/72" aria-hidden="true"><g transform="skewX(-4) translate(4 0)"><g transform="translate(4 0)"><path class="off" d="M7 2h26l-5 6H12zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/><path d="M35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4z"/></g><g transform="translate(48 0)"><path d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/></g><g transform="translate(92 0)"><path class="off" d="M10 36l4-4h12l4 4-4 4H14z"/><path d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11z"/></g></g></svg><em>℃</em></span><span><svg class="led" viewBox="0 0 94 72" style="aspect-ratio:94/72" aria-hidden="true"><g transform="skewX(-4) translate(4 0)"><g transform="translate(4 0)"><path class="off" d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/></g><g transform="translate(48 0)"><path d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/></g></g></svg><em>分</em></span></p>
 <div class="bar"><i style="flex:4"></i><i style="flex:4"></i></div><p class="flip" style="padding-left:min(50%,calc(100% - 13em))"><b>4分</b>でひっくり返す</p>
 <ul class="lamps"><li class="on">予熱 <b>あり</b></li><li class="on">オイルスプレー <b>両面に軽く</b></li></ul>
+<button class="go" type="button" id="go-salmon" data-min="8" data-flip="4" data-act="ひっくり返す">タイマー 8分</button>
 </li>
 <li id="saba" data-g="fish">
 <div class="top"><svg class="pic" viewBox="22 22 364 364" aria-hidden="true"><use href="#p-saba" width="400" height="400"/></svg><div><h2>サバ</h2></div></div>
 <p class="read" role="img" aria-label="180℃ 8分"><span><svg class="led" viewBox="0 0 138 72" style="aspect-ratio:138/72" aria-hidden="true"><g transform="skewX(-4) translate(4 0)"><g transform="translate(4 0)"><path class="off" d="M7 2h26l-5 6H12zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/><path d="M35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4z"/></g><g transform="translate(48 0)"><path d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/></g><g transform="translate(92 0)"><path class="off" d="M10 36l4-4h12l4 4-4 4H14z"/><path d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11z"/></g></g></svg><em>℃</em></span><span><svg class="led" viewBox="0 0 94 72" style="aspect-ratio:94/72" aria-hidden="true"><g transform="skewX(-4) translate(4 0)"><g transform="translate(4 0)"><path class="off" d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/></g><g transform="translate(48 0)"><path d="M7 2h26l-5 6H12zM35 4v28l-3 3-4-4V11zM35 40v28l-7-7V41l4-4zM7 70h26l-5-6H12zM5 40v28l7-7V41l-4-4zM5 4v28l3 3 4-4V11zM10 36l4-4h12l4 4-4 4H14z"/></g></g></svg><em>分</em></span></p>
 <div class="bar"><i style="flex:1"></i></div><p class="flip">ひっくり返さない(皮が上)</p>
 <ul class="lamps"><li class="on">予熱 <b>あり</b></li><li>オイルスプレー <b>なし</b></li></ul>
+<button class="go" type="button" id="go-saba" data-min="8" data-flip="0" data-act="">タイマー 8分</button>
 </li>
 </ul>
 <div class="note"><p>時間はコソリ6L用の目安。ポテトと餃子は<a href="https://cdn.shopify.com/s/files/1/0628/6435/9667/files/COSORI_4.7L.pdf">コソリ公式の早見表(4.7L用)</a>から。真ん中まで熱くなければ、2〜3分足す。</p><p>オイルスプレーは、コソリの外で食材にかける。</p></div>
@@ -169,6 +187,46 @@ const b=[...document.querySelectorAll('.tabs button')],l=document.querySelectorA
 b.forEach(x=>x.addEventListener('click',()=>{const f=x.dataset.f;
 b.forEach(y=>y.setAttribute('aria-pressed',y===x));
 l.forEach(e=>e.hidden=!!f&&!e.dataset.g.split(' ').includes(f));scrollTo(0,0)}));
+}
+</script>
+<div id="tm" hidden><div><div class="r"><div><p id="tn"></p><p id="ts" role="status"></p></div><svg id="td" viewBox="0 0 200 72" role="timer" aria-label="残り時間"></svg></div>
+<div class="b"><button id="tp" type="button">一時停止</button><button id="ta" type="button">＋1分</button><button id="tx" type="button">やめる</button></div></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),dock=$('tm'),go=[...document.querySelectorAll('.go')];
+const SEG={"a": "M7 2h26l-5 6H12z", "b": "M35 4v28l-3 3-4-4V11z", "c": "M35 40v28l-7-7V41l4-4z", "d": "M7 70h26l-5-6H12z", "e": "M5 40v28l7-7V41l-4-4z", "f": "M5 4v28l3 3 4-4V11z", "g": "M10 36l4-4h12l4 4-4 4H14z"},ON={"0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "6": "afgedc", "7": "abc", "8": "abcdefg", "9": "abcdfg"};
+const draw=s=>{const t=String(s/60|0).padStart(2,' ')+String(s%60).padStart(2,'0');
+$('td').innerHTML='<g transform="skewX(-4) translate(4 0)">'+[...t].map((c,i)=>{const on=ON[c]||'',g=k=>[...k].map(x=>SEG[x]).join('');
+return `<g transform="translate(${i*44+(i>1?22:4)} 0)"><path class="off" d="${g([...'abcdefg'].filter(x=>!on.includes(x)).join(''))}"/><path d="${g(on)}"/></g>`}).join('')+'<path d="M93 20h8v8h-8zM93 46h8v8h-8z"/></g>'};
+let st=null,ac=null,iv=0,bz=0,lock=null;
+const save=()=>{try{st?localStorage.setItem('timer',JSON.stringify(st)):localStorage.removeItem('timer')}catch(e){}};
+const audio=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}};
+const awake=async()=>{try{if(st&&!st.done&&document.visibilityState==='visible'&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null);if(!st)lock.release()}}catch(e){}};
+const beep=()=>{if(!ac)return;try{ac.resume();for(let i=0;i<3;i++){const t=ac.currentTime+.05+i*.22,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=1760;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.35,t+.01);g.gain.setValueAtTime(.35,t+.12);g.gain.linearRampToValueAtTime(.0001,t+.14);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.16)}}catch(e){}};
+const hush=()=>{clearInterval(bz);bz=0};
+const ring=n=>{hush();beep();let i=1;bz=setInterval(()=>{if(i++>=n)hush();else beep()},1200)};
+const left=()=>st.pause!=null?st.pause:Math.max(0,st.end-Date.now());
+const mmss=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
+const tick=()=>{if(!st)return;const ms=left(),s=Math.ceil(ms/1000),gone=st.total-ms;
+if(st.flip&&!st.flipped&&gone>=st.flip){st.flipped=Date.now();save();if(ms>0)ring(8)}
+if(ms<=0&&!st.done){st.done=1;save();ring(40);if(lock)lock.release()}
+const fl=st.flipped&&!st.done&&Date.now()-st.flipped<30000;
+dock.classList.toggle('al',!!(st.done||fl));draw(s);
+$('tn').textContent=st.name+(st.done?' 中を確かめて':'');
+const m=st.done?'できあがり！':st.pause!=null?'一時停止中':fl?st.act+'！':st.flip&&!st.flipped?st.act+'まで '+mmss(Math.ceil((st.flip-gone)/1000)):'できあがりまで';
+if($('ts').textContent!==m)$('ts').textContent=m;
+$('tp').textContent=st.done||bz?'音を止める':st.pause!=null?'再開':'一時停止'};
+const run=()=>{dock.hidden=!st;document.body.classList.toggle('tm-on',!!st);go.forEach(b=>b.disabled=!!st);clearInterval(iv);if(st){tick();iv=setInterval(tick,250);awake()}};
+const stop=()=>{hush();st=null;save();if(lock)lock.release();run()};
+go.forEach(b=>b.addEventListener('click',()=>{audio();const d=b.dataset,t=d.min*6e4;st={name:b.closest('li').querySelector('h2').textContent,total:t,end:Date.now()+t,flip:d.flip*6e4,act:d.act,flipped:0,pause:null,done:0};save();run()}));
+$('tp').addEventListener('click',()=>{audio();if(st.done||bz)hush();else if(st.pause!=null){st.end=Date.now()+st.pause;st.pause=null}else st.pause=left();save();tick();awake()});
+$('ta').addEventListener('click',()=>{audio();hush();if(st.done){st.end=Date.now();st.done=0;st.flip=0}if(st.pause!=null)st.pause+=6e4;else st.end+=6e4;st.total+=6e4;save();tick();awake()});
+$('tx').addEventListener('click',stop);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();awake()}});
+addEventListener('pointerdown',()=>{if(st)audio()});
+try{st=JSON.parse(localStorage.getItem('timer'));if(st&&(typeof st.end!=='number'||(st.pause==null&&Date.now()-st.end>18e5)))st=null}catch(e){st=null}
+run();
 }
 </script>
 </body>
