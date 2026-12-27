@@ -5,6 +5,7 @@
 <title>KURO ノンフライヤー</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="ノンフライヤーの温度と時間の早見表">
+<meta name="ver" content="1798366170">
 <meta name="theme-color" content="#0a0a0c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -236,6 +237,17 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 addEventListener('pointerdown',()=>{if(st)audio()});
 try{st=JSON.parse(localStorage.getItem('timer'));if(st&&(typeof st.end!=='number'||(st.pause==null&&Date.now()-st.end>18e5)))st=null}catch(e){st=null}
 run();
+}
+</script>
+<script>
+{
+// 新しい版があれば読み込み直す(タイマー中はしない)。更新のたびに meta ver を変える
+const now=document.querySelector('meta[name=ver]').content;let busy=0;
+const check=async()=>{if(busy||document.visibilityState!=='visible')return;busy=1;
+try{const r=await fetch(location.pathname,{cache:'reload'}),v=r.ok&&(await r.text()).match(/name="ver" content="(\d+)"/);
+if(v&&+v[1]>+now&&document.getElementById('tm').hidden&&sessionStorage.getItem('ver')!==v[1]){sessionStorage.setItem('ver',v[1]);location.reload()}}catch(e){}
+busy=0};
+check();document.addEventListener('visibilitychange',check);
 }
 </script>
 </body>
